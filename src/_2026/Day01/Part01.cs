@@ -6,7 +6,14 @@ public class Part01 : PuzzleSolver<long>
 {
     protected override long InternalSolve()
     {
-        return 0;
+        return input
+            .SplitLines()
+            .Select(long.Parse)
+            .GroupBy()
+            .OrderByDescending(g => g.Count())
+            .Take(3)
+            .Select(g => g.Key)
+            .Product();
     }
 }
 
