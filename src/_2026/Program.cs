@@ -1,1 +1,1 @@
-﻿PuzzleRunner<_2026.Day01.Part02>.Solve();
+﻿PuzzleRunner<_2026.Day02.Part02>.Solve();
