@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
+using Microsoft.Diagnostics.Tracing.Parsers;
 using MoreLinq;
 
 namespace AocLib;
@@ -37,33 +38,25 @@ public readonly record struct Point<T>(T X, T Y, T Z) : ISpanParsable<Point<T>>
     public T ManhattanDistance(Point<T> dest) =>
         T.Abs(X - dest.X) + T.Abs(Y - dest.Y) + T.Abs(Z - dest.Z);
 
-    public TD Distance<TD>(Point<TD> dest)
-        where TD : INumber<TD>, IRootFunctions<TD>
+    public TD DistanceSquared<TD>(Point<TD> dest)
+        where TD : INumber<TD>
     {
         var dx = dest.X - TD.CreateChecked(X);
         var dy = dest.Y - TD.CreateChecked(Y);
         var dz = dest.Z - TD.CreateChecked(Z);
 
-        return TD.Sqrt((dx * dx) + (dy * dy) + (dz * dz));
-    }
-
-    public double Distance(Point<int> dest)
-    {
-        var dx = dest.X - int.CreateChecked(X);
-        var dy = dest.Y - int.CreateChecked(Y);
-        var dz = dest.Z - int.CreateChecked(Z);
-
-        return Math.Sqrt((dx * dx) + (dy * dy) + (dz * dz));
+        return (dx * dx) + (dy * dy) + (dz * dz);
     }
     
-    public double Distance(Point<long> dest)
-    {
-        var dx = dest.X - int.CreateChecked(X);
-        var dy = dest.Y - int.CreateChecked(Y);
-        var dz = dest.Z - int.CreateChecked(Z);
+    public TD Distance<TD>(Point<TD> dest)
+        where TD : INumber<TD>, IRootFunctions<TD> =>
+        TD.Sqrt(DistanceSquared(dest));
 
-        return Math.Sqrt((dx * dx) + (dy * dy) + (dz * dz));
-    }
+    public double Distance(Point<int> dest) =>
+        Math.Sqrt(DistanceSquared(dest));
+    
+    public double Distance(Point<long> dest) =>
+        Math.Sqrt(DistanceSquared(dest));
 
     public bool InBounds(T min, T max) =>
         InBounds(min, min, max, max);
